@@ -1,0 +1,12 @@
+div {
+  margin: 0;
+}
+
+.title-container {
+  display: flex;
+  justify-content: center;
+}
+
+.title {
+  font-size: 45px;
+}
