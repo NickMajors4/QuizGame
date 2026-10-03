@@ -1,5 +1,6 @@
 div {
   margin: 0;
+  font-family: Arial;
 }
 
 .title-container {
@@ -9,4 +10,19 @@ div {
 
 .title {
   font-size: 45px;
+}
+
+.question-js {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.answers-js {
+  margin-top: 5px;
+  line-height: 24px;
+  margin-bottom: 5px;
+}
+
+.rightOrWrong {
+  margin-top: 5px;
 }
