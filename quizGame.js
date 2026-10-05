@@ -52,18 +52,25 @@ const questions = [
   
 ];
 
+const userAnswers = [];
+
 let questionNumber = 0;
-let score = 0;
+let score=0;
 
 displayQuestion();
 
 document.querySelector('.forward-button').addEventListener('click', () => {
+  const answerBox = document.querySelector('.answer-box');
+  userAnswers[questionNumber] = answerBox.value.toUpperCase();
   front();
-})
+});
 
 document.querySelector('.back-button').addEventListener('click', () => {
+  const answerBox = document.querySelector('.answer-box');
+  userAnswers[questionNumber] = answerBox.value.toUpperCase();
   back();
-})
+});
+
 
 function displayQuestion() {
   const question = questions[questionNumber];
@@ -77,7 +84,53 @@ function displayQuestion() {
     <div>C. ${question.answers[2]}</div>
     <div>D. ${question.answers[3]}</div>
   `;
+
+  document.querySelector('.answer-box').value = 
+  userAnswers[questionNumber] || '';
+
+  
+  if(questionNumber === questions.length - 1) {
+    document.querySelector('.submit-button-div').innerHTML = `
+      <button class="submit-button">Submit</button>
+    `
+    document.querySelector('.submit-button').addEventListener('click', () => {
+      score = 0;
+      const answerBox = document.querySelector('.answer-box');
+      userAnswers[questionNumber] = answerBox.value.toUpperCase();
+
+      questions.forEach((question, index) =>  {
+        if(userAnswers[index] === question.correctAnswer){
+          score++;
+        }
+      });
+      document.querySelector('.final-score-js').innerHTML = `
+        Your final score is ${score/questions.length * 100}%
+      `
+    });
+    
+  } else {
+    document.querySelector('.submit-button-div').innerHTML = '';
+  }
 }
+
+/*if (questionNumber === questions.length - 1) {
+  document.querySelector('.submit-button-div').innerHTML = `
+    <button class="submit-button">Submit</button>
+  `
+} else {
+  document.querySelector('.submit-button-div').innerHTML = '';
+}*/
+
+/*document.querySelector('.submit-button').addEventListener('click', () => {
+  /*if(userAnswers[questionNumber] === questions[questionNumber].correctAnswer) {
+    score++;
+  }
+  console.log('Your final Score is 10!');
+
+  /*document.querySelector('.final-score-js').innerHTML = `
+    Your final Score is ${score}/${questions.length}!
+  `
+});*/
 
 /*document.querySelector('.submit-button').addEventListener('click', () => {
   const answerBox = document.querySelector('.answer-box');
@@ -110,8 +163,7 @@ function front () {
   if(questionNumber < questions.length-1) {
     questionNumber++;
     displayQuestion();
-  } 
-  
+  }
 }
 
 function back () {

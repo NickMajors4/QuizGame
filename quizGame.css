@@ -26,3 +26,8 @@ div {
 .rightOrWrong {
   margin-top: 5px;
 }
+
+.input-submit {
+  display: flex;
+}
+
