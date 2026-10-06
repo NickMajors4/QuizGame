@@ -93,16 +93,32 @@ function displayQuestion() {
     document.querySelector('.submit-button-div').innerHTML = `
       <button class="submit-button">Submit</button>
     `
+    let result = '';
     document.querySelector('.submit-button').addEventListener('click', () => {
       score = 0;
+      
       const answerBox = document.querySelector('.answer-box');
       userAnswers[questionNumber] = answerBox.value.toUpperCase();
 
       questions.forEach((question, index) =>  {
         if(userAnswers[index] === question.correctAnswer){
           score++;
+          result += ` 
+            <p>
+              ${index + 1}- Correct!
+            </p>
+          `;
+        } else {
+          result += ` 
+            <p>
+              ${index + 1}- Wrong!
+            </p>
+          `;
         }
       });
+
+      document.querySelector('.rightOrWrong').innerHTML = result;
+      
       document.querySelector('.final-score-js').innerHTML = `
         Your final score is ${score/questions.length * 100}%
       `
