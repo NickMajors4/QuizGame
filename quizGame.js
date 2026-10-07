@@ -105,13 +105,21 @@ function displayQuestion() {
           score++;
           result += ` 
             <p>
-              ${index + 1}- Correct!
+              ${index + 1} - Correct <br>You chose: ${userAnswers[index]}
+            </p>
+
+            <p> 
+              The correct answer is: ${question.correctAnswer}
             </p>
           `;
         } else {
           result += ` 
             <p>
-              ${index + 1}- Wrong!
+              ${index + 1} - Wrong! <br>You chose: ${userAnswers[index]}
+            </p>
+
+            <p> 
+              The correct answer is: ${question.correctAnswer}
             </p>
           `;
         }
