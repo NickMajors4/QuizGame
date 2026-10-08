@@ -31,3 +31,6 @@ div {
   display: flex;
 }
 
+p {
+  line-height: 26px;
+}

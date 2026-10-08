@@ -105,20 +105,18 @@ function displayQuestion() {
           score++;
           result += ` 
             <p>
-              ${index + 1} - Correct <br>You chose: ${userAnswers[index]}
-            </p>
-
-            <p> 
+              ${index + 1}. ${question.question} <br>
+              Correct <br>
+              You chose: ${userAnswers[index]}. <br>
               The correct answer is: ${question.correctAnswer}
             </p>
           `;
         } else {
           result += ` 
             <p>
-              ${index + 1} - Wrong! <br>You chose: ${userAnswers[index]}
-            </p>
-
-            <p> 
+              ${index + 1}. ${question.question} <br>
+              Wrong <br>
+              You chose: ${userAnswers[index]}. <br>
               The correct answer is: ${question.correctAnswer}
             </p>
           `;
@@ -136,52 +134,6 @@ function displayQuestion() {
     document.querySelector('.submit-button-div').innerHTML = '';
   }
 }
-
-/*if (questionNumber === questions.length - 1) {
-  document.querySelector('.submit-button-div').innerHTML = `
-    <button class="submit-button">Submit</button>
-  `
-} else {
-  document.querySelector('.submit-button-div').innerHTML = '';
-}*/
-
-/*document.querySelector('.submit-button').addEventListener('click', () => {
-  /*if(userAnswers[questionNumber] === questions[questionNumber].correctAnswer) {
-    score++;
-  }
-  console.log('Your final Score is 10!');
-
-  /*document.querySelector('.final-score-js').innerHTML = `
-    Your final Score is ${score}/${questions.length}!
-  `
-});*/
-
-/*document.querySelector('.submit-button').addEventListener('click', () => {
-  const answerBox = document.querySelector('.answer-box');
-  const answer = answerBox.value.toUpperCase();
-  
-  if (answer === questions[questionNumber].correctAnswer) {
-    score++;
-  }
-    //document.querySelector('.rightOrWrong').innerHTML = 'Correct';
-  /*} else {
-    document.querySelector('.rightOrWrong').innerHTML = 'Wrong';
-    }
-
-  setTimeout(() => {
-    questionNumber++;
-    answerBox.value = '';
-    document.querySelector('.rightOrWrong').innerHTML = '';
-    if (questionNumber < questions.length) {
-      displayQuestion();
-    } else {
-      document.querySelector('.final-score-js').innerHTML = `
-        Your score is ${score}/${questions.length}
-      `; 
-    }
-  }, 1500);
-  }
-});*/
 
 function front () {
   if(questionNumber < questions.length-1) {
